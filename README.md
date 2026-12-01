@@ -1,6 +1,9 @@
 # ZxingBundle
 
 [![CI](https://github.com/james2001/zxingbundle/actions/workflows/ci.yml/badge.svg?branch=3.x)](https://github.com/james2001/zxingbundle/actions/workflows/ci.yml)
+[![Latest Stable Version](https://img.shields.io/packagist/v/james2001/zxing-bundle)](https://packagist.org/packages/james2001/zxing-bundle)
+[![Total Downloads](https://img.shields.io/packagist/dt/james2001/zxing-bundle)](https://packagist.org/packages/james2001/zxing-bundle)
+[![License](https://img.shields.io/packagist/l/james2001/zxing-bundle)](LICENSE)
 
 Symfony bundle to read QR codes and barcodes from images, with the
 [james2001/zxing](https://github.com/james2001/zxing) library (a PHP wrapper around
@@ -46,7 +49,7 @@ Everything is optional, for instance in `config/packages/james2001_zxing.yaml`:
 
 ```yaml
 james2001_zxing:
-    key: ''           # only keep codes starting with this prefix (removed from the result)
+    key: ''           # only keep codes containing this key (removed from the result)
     options: []       # extra ZXing options, e.g. ['--try_harder'] (a string such as '--try_harder' works too)
     lib_bin_path: ''  # directory holding the ZXing jars (defaults to the bundled ones)
 ```
@@ -87,7 +90,7 @@ The reader is also available as the public `james2001.zxing` service.
 
 ## Upgrading from 1.x
 
-First apply the 2.x notes above, then:
+Apply these changes, then the ones of "Upgrading from 2.x" above:
 
 - The `james2001_zxing.key`, `james2001_zxing.options`, `james2001_zxing.libBinPath`
   and `james2001_zxing.class` parameters are replaced by the `james2001_zxing`
