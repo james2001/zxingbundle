@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace James2001\Bundle\ZxingBundle\Tests\Functional;
 
 use James2001\Zxing;
@@ -9,10 +11,7 @@ use James2001\Zxing;
  */
 class ZxingConsumer
 {
-    public $zxing;
-
-    public function __construct(Zxing $zxing)
+    public function __construct(public readonly Zxing $zxing)
     {
-        $this->zxing = $zxing;
     }
 }
