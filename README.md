@@ -1,6 +1,9 @@
 # ZxingBundle
 
 [![CI](https://github.com/james2001/zxingbundle/actions/workflows/ci.yml/badge.svg?branch=2.x)](https://github.com/james2001/zxingbundle/actions/workflows/ci.yml)
+[![Latest Stable Version](https://img.shields.io/packagist/v/james2001/zxing-bundle)](https://packagist.org/packages/james2001/zxing-bundle)
+[![Total Downloads](https://img.shields.io/packagist/dt/james2001/zxing-bundle)](https://packagist.org/packages/james2001/zxing-bundle)
+[![License](https://img.shields.io/packagist/l/james2001/zxing-bundle)](LICENSE)
 
 Symfony bundle to read QR codes and barcodes from images, with the
 [james2001/zxing](https://github.com/james2001/zxing) library (a PHP wrapper around
@@ -46,12 +49,17 @@ Everything is optional, for instance in `config/packages/james2001_zxing.yaml`:
 
 ```yaml
 james2001_zxing:
-    key: ''           # only keep codes starting with this prefix (removed from the result)
+    key: ''           # only keep codes containing this key (removed from the result)
     options: ''       # extra ZXing options, e.g. '--try_harder'
     lib_bin_path: ''  # directory holding the ZXing jars (defaults to the bundled ones)
 ```
 
 `options` is passed to the ZXing command line: never fill it with user input.
+
+Its syntax depends on the installed `james2001/zxing`: 2.x (PHP 8.1+, ZXing 3.5)
+expects `--possible_formats QR_CODE`, 1.x (older PHP, ZXing 2.3) expects
+`--possibleFormats=QR_CODE`. See the
+[james2001/zxing README](https://github.com/james2001/zxing).
 
 ## Usage
 
