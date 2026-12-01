@@ -1,6 +1,9 @@
 # ZxingBundle
 
 [![CI](https://github.com/james2001/zxingbundle/actions/workflows/ci.yml/badge.svg?branch=1.x)](https://github.com/james2001/zxingbundle/actions/workflows/ci.yml)
+[![Latest Stable Version](https://img.shields.io/packagist/v/james2001/zxing-bundle)](https://packagist.org/packages/james2001/zxing-bundle)
+[![Total Downloads](https://img.shields.io/packagist/dt/james2001/zxing-bundle)](https://packagist.org/packages/james2001/zxing-bundle)
+[![License](https://img.shields.io/packagist/l/james2001/zxing-bundle)](LICENSE)
 
 Symfony bundle to read QR codes and barcodes from images, with the
 [james2001/zxing](https://github.com/james2001/zxing) library (a PHP wrapper around
@@ -24,6 +27,12 @@ receives fixes.
 
 Java must be installed on the server: the `java` command has to be in the `PATH`.
 
+## Security
+
+`james2001/zxing` before 1.1.1 let a crafted image path run shell commands
+([GHSA-9wpj-79hw-46mx](https://github.com/james2001/zxing/security/advisories/GHSA-9wpj-79hw-46mx)). Since 1.1.0 this bundle requires a fixed
+version: run `composer update james2001/zxing-bundle james2001/zxing`.
+
 ## Installation
 
 ```bash
@@ -46,7 +55,7 @@ The service reads these parameters (all optional), for instance in
 
 ```yaml
 parameters:
-    james2001_zxing.key: ''          # only keep codes starting with this prefix (removed from the result)
+    james2001_zxing.key: ''          # only keep codes containing this key (removed from the result)
     james2001_zxing.options: ''      # extra ZXing options, e.g. '--try_harder'
     james2001_zxing.libBinPath: ''   # directory holding core.jar and javase.jar (defaults to the bundled ones)
 ```
