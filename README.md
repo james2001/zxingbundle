@@ -1,6 +1,6 @@
 # ZxingBundle
 
-[![CI](https://github.com/james2001/zxingbundle/actions/workflows/ci.yml/badge.svg?branch=1.x)](https://github.com/james2001/zxingbundle/actions/workflows/ci.yml)
+[![CI](https://github.com/james2001/zxingbundle/actions/workflows/ci.yml/badge.svg?branch=2.x)](https://github.com/james2001/zxingbundle/actions/workflows/ci.yml)
 
 Symfony bundle to read QR codes and barcodes from images, with the
 [james2001/zxing](https://github.com/james2001/zxing) library (a PHP wrapper around
@@ -11,14 +11,14 @@ the Java [ZXing](https://github.com/zxing/zxing) reader).
 | Bundle  | Branch | PHP         | Symfony       | Library                  |
 |---------|--------|-------------|---------------|--------------------------|
 | 3.x     | `3.x`  | 8.1+        | 6.4, 7.x, 8.x | `james2001/zxing` 2.x    |
-| 2.x     | `2.x`  | 7.2.5 – 8.x | 4.4, 5.4      | `james2001/zxing` 1.x/2.x|
-| **1.x** | `1.x`  | 5.4 – 7.4   | 2.3 – 3.4     | `james2001/zxing` 1.x    |
+| **2.x** | `2.x`  | 7.2.5 – 8.x | 4.4, 5.4      | `james2001/zxing` 1.x/2.x|
+| 1.x     | `1.x`  | 5.4 – 7.4   | 2.3 – 3.4     | `james2001/zxing` 1.x    |
 
 `composer require james2001/zxing-bundle` installs the newest version compatible
 with your PHP and Symfony versions.
 
-This branch (1.x) is the legacy line for Symfony 2 and 3 applications. It only
-receives fixes.
+This branch (2.x) targets Symfony 4.4 and 5.4 applications. It only receives
+fixes: new features go to 3.x.
 
 ## Requirements
 
@@ -30,40 +30,56 @@ Java must be installed on the server: the `java` command has to be in the `PATH`
 composer require james2001/zxing-bundle
 ```
 
-Enable the bundle in `app/AppKernel.php`:
+With Symfony Flex the bundle is enabled automatically. Otherwise add it to
+`config/bundles.php`:
 
 ```php
-$bundles = array(
+return [
     // ...
-    new James2001\Bundle\ZxingBundle\James2001ZxingBundle(),
-);
+    James2001\Bundle\ZxingBundle\James2001ZxingBundle::class => ['all' => true],
+];
 ```
 
 ## Configuration
 
-The service reads these parameters (all optional), for instance in
-`app/config/parameters.yml`:
+Everything is optional, for instance in `config/packages/james2001_zxing.yaml`:
 
 ```yaml
-parameters:
-    james2001_zxing.key: ''          # only keep codes starting with this prefix (removed from the result)
-    james2001_zxing.options: ''      # extra ZXing options, e.g. '--try_harder'
-    james2001_zxing.libBinPath: ''   # directory holding core.jar and javase.jar (defaults to the bundled ones)
+james2001_zxing:
+    key: ''           # only keep codes starting with this prefix (removed from the result)
+    options: ''       # extra ZXing options, e.g. '--try_harder'
+    lib_bin_path: ''  # directory holding the ZXing jars (defaults to the bundled ones)
 ```
 
-`james2001_zxing.options` is passed to the command line as is: never fill it with
-user input.
+`options` is passed to the ZXing command line: never fill it with user input.
 
 ## Usage
 
 ```php
-$zxing = $this->get('james2001.zxing');
+use James2001\Zxing;
 
-$first = $zxing->findFirst('/path/image.jpg');  // string, or false if nothing is found
-$all = $zxing->findMulti('/path/image.jpg');    // array of strings, or false
+class ScanController extends AbstractController
+{
+    public function scan(Zxing $zxing): Response
+    {
+        $first = $zxing->findFirst('/path/image.jpg');  // string, or false if nothing is found
+        $all = $zxing->findMulti('/path/image.jpg');    // array of strings, or false
+
+        // ...
+    }
+}
 ```
 
-The service is also available for autowiring (Symfony 3.3+) as `James2001\Zxing`.
+The reader is also available as the public `james2001.zxing` service.
+
+## Upgrading from 1.x
+
+- The `james2001_zxing.key`, `james2001_zxing.options`, `james2001_zxing.libBinPath`
+  and `james2001_zxing.class` parameters are replaced by the `james2001_zxing`
+  configuration key shown above (`libBinPath` becomes `lib_bin_path`).
+- The sources moved to `src/` and `Resources/config/services.yml` is gone: the
+  service is declared by the extension. The service id `james2001.zxing` doesn't
+  change.
 
 ## Tests
 

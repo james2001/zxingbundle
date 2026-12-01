@@ -2,7 +2,14 @@
     "name": "james2001/zxing-bundle",
     "type": "symfony-bundle",
     "description": "Symfony bundle to read QR codes and barcodes from images with ZXing",
-    "keywords": ["zxing", "qrcode", "barcode", "reader", "symfony", "bundle"],
+    "keywords": [
+        "zxing",
+        "qrcode",
+        "barcode",
+        "reader",
+        "symfony",
+        "bundle"
+    ],
     "homepage": "https://github.com/james2001/zxingbundle",
     "license": "MIT",
     "authors": [
@@ -12,21 +19,24 @@
         }
     ],
     "require": {
-        "php": "^5.4 || ^7.0",
-        "james2001/zxing": "^1.1.1",
-        "symfony/config": "^2.3 || ^3.0",
-        "symfony/dependency-injection": "^2.3 || ^3.0",
-        "symfony/http-kernel": "^2.3 || ^3.0",
-        "symfony/yaml": "^2.3 || ^3.0"
+        "php": "^7.2.5 || ^8.0",
+        "james2001/zxing": "^1.1.1 || ^2.0",
+        "symfony/config": "^4.4 || ^5.4",
+        "symfony/dependency-injection": "^4.4 || ^5.4",
+        "symfony/http-kernel": "^4.4 || ^5.4"
     },
     "require-dev": {
-        "phpunit/phpunit": "^4.8.36 || ^5.7 || ^6.5 || ^7.5"
+        "phpunit/phpunit": "^8.5.52 || ^9.6.33",
+        "symfony/framework-bundle": "^4.4 || ^5.4"
     },
     "autoload": {
-        "psr-4": { "James2001\\Bundle\\ZxingBundle\\": "" },
-        "exclude-from-classmap": ["/Tests/"]
+        "psr-4": {
+            "James2001\\Bundle\\ZxingBundle\\": "src/"
+        }
     },
     "autoload-dev": {
-        "psr-4": { "James2001\\Bundle\\ZxingBundle\\Tests\\": "Tests/" }
+        "psr-4": {
+            "James2001\\Bundle\\ZxingBundle\\Tests\\": "tests/"
+        }
     }
 }
