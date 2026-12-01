@@ -6,5 +6,8 @@ parameters:
 
 services:
     james2001.zxing:
-        class: %james2001_zxing.class%
-        arguments: [%james2001_zxing.key%, %james2001_zxing.options%, %james2001_zxing.libBinPath%]
+        class: '%james2001_zxing.class%'
+        arguments: ['%james2001_zxing.key%', '%james2001_zxing.options%', '%james2001_zxing.libBinPath%']
+
+    James2001\Zxing:
+        alias: james2001.zxing
